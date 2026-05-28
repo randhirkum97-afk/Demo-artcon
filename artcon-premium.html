@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ARTCON | High Standards. Dynamic Designs.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ══════════════════════════════════════
+   THEME TOKENS — DARK (default)
+══════════════════════════════════════ */
+:root,[data-theme="dark"]{
+  --bg-page:       #0F0E0C;
+  --bg-surface:    #1A1917;
+  --bg-raised:     #242320;
+  --bg-overlay:    #0A0908;
+
+  --text-primary:  #F0EBE1;
+  --text-secondary:#9E9C98;
+  --text-muted:    #6B6860;
+  --text-faint:    #3A3834;
+
+  --border-subtle: rgba(255,255,255,0.05);
+  --border-mid:    rgba(255,255,255,0.10);
+
+  --gold:          #C4973A;
+  --gold-light:    #D9B068;
+  --gold-dim:      #8A6520;
+  --gold-glow:     rgba(196,151,58,0.12);
+
+  --nav-bg:        rgba(10,9,8,0.88);
+  --scrollbar-bg:  #0F0E0C;
+
+  --hero-overlay-start: rgba(10,9,8,0.10);
+  --hero-overlay-end:   rgba(10,9,8,0.88);
+  --hero-img-filter:    brightness(.42);
+
+  --stat-bg:       #1A1917;
+  --card-bg:       #1A1917;
+  --cta-bg:        #080807;
+  --footer-bg:     #080807;
+
+  --transition-theme: background .45s ease, color .45s ease, border-color .45s ease;
+}
+
+/* ══════════════════════════════════════
+   THEME TOKENS — LIGHT
+══════════════════════════════════════ */
+[data-theme="light"]{
+  --bg-page:       #F4EEE3;
+  --bg-surface:    #EDE5D8;
+  --bg-raised:     #E5DDD0;
+  --bg-overlay:    #FAF6F0;
+
+  --text-primary:  #1A1710;
+  --text-secondary:#5C5648;
+  --text-muted:    #8C8478;
+  --text-faint:    #C0BAB0;
+
+  --border-subtle: rgba(0,0,0,0.07);
+  --border-mid:    rgba(0,0,0,0.12);
+
+  --gold:          #A87828;
+  --gold-light:    #C49040;
+  --gold-dim:      #D4A855;
+  --gold-glow:     rgba(168,120,40,0.10);
+
+  --nav-bg:        rgba(244,238,227,0.90);
+  --scrollbar-bg:  #F4EEE3;
+
+  --hero-overlay-start: rgba(26,23,16,0.15);
+  --hero-overlay-end:   rgba(26,23,16,0.78);
+  --hero-img-filter:    brightness(.55) saturate(.9);
+
+  --stat-bg:       #EDE5D8;
+  --card-bg:       #FAF6F0;
+  --cta-bg:        #1A1710;
+  --footer-bg:     #1A1710;
+
+  --transition-theme: background .45s ease, color .45s ease, border-color .45s ease;
+}
+
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-page);
+  color:var(--text-primary);
+  font-family:'DM Sans',sans-serif;
+  font-weight:400;line-height:1.6;
+  overflow-x:hidden;
+  transition:var(--transition-theme);
+  cursor:crosshair;
+}
+a,button{cursor:crosshair}
+::selection{background:var(--gold);color:#fff}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--scrollbar-bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+
+/* ══════════════════════════════════════
+   THEME TOGGLE BUTTON
+══════════════════════════════════════ */
+.theme-toggle{
+  position:relative;width:52px;height:28px;flex-shrink:0;
+  background:none;border:1px solid var(--gold);
+  transition:border-color .3s;
+  display:flex;align-items:center;padding:3px;
+  overflow:hidden;
+}
+.theme-toggle:hover{border-color:var(--gold-light)}
+.toggle-track{
+  position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:space-between;
+  padding:0 6px;pointer-events:none;
+}
+.toggle-icon{font-size:11px;line-height:1;transition:opacity .3s}
+.icon-sun{opacity:0}
+.icon-moon{opacity:1}
+[data-theme="light"] .icon-sun{opacity:1}
+[data-theme="light"] .icon-moon{opacity:0}
+.toggle-thumb{
+  position:absolute;
+  left:3px;
+  width:20px;height:20px;
+  background:var(--gold);
+  transition:transform .35s cubic-bezier(.4,0,.2,1), background .3s;
+}
+[data-theme="light"] .toggle-thumb{transform:translateX(24px)}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 clamp(20px,5vw,80px);height:72px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  transition:background .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:var(--nav-bg);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom-color:rgba(196,151,58,0.18);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;letter-spacing:.15em;
+  color:var(--text-primary);text-decoration:none;
+  transition:color .3s;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-muted);text-decoration:none;
+  transition:color .25s;position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--gold);transition:width .3s;
+}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--gold)}
+.nav-links a.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-cta{
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--gold);
+  padding:9px 22px;background:transparent;
+  transition:background .25s,color .25s;
+}
+.nav-cta:hover{background:var(--gold);color:#fff}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:flex-end;
+  padding:0 clamp(20px,5vw,80px) clamp(60px,8vh,100px);
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:0;will-change:transform}
+.hero-bg img{filter:var(--hero-img-filter);transition:filter .5s}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,
+    var(--hero-overlay-start) 0%,
+    rgba(10,9,8,0.25) 40%,
+    var(--hero-overlay-end) 100%);
+  transition:var(--transition-theme);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:2;
+  background-image:
+    linear-gradient(rgba(196,151,58,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,151,58,.035) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.hero-content{position:relative;z-index:3;max-width:900px}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:16px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;
+}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+h1.hero-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,9vw,118px);
+  font-weight:300;line-height:.93;letter-spacing:-.025em;
+  color:#F0EBE1;/* always light on dark hero bg */
+  margin-bottom:32px;
+}
+h1.hero-headline em{font-style:italic;color:var(--gold-light)}
+.hero-subline{
+  font-size:16px;font-weight:300;line-height:1.75;
+  color:rgba(240,235,225,.7);max-width:460px;margin-bottom:52px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--gold);color:#fff;
+  padding:15px 38px;border:none;
+  transition:background .25s,transform .2s;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-ghost{
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;color:rgba(240,235,225,.85);
+  padding:14px 38px;border:1px solid rgba(240,235,225,.28);
+  transition:border-color .25s,color .25s;
+}
+.btn-ghost:hover{border-color:rgba(240,235,225,.7);color:#F0EBE1}
+.hero-meta{
+  position:absolute;right:clamp(20px,5vw,80px);
+  bottom:clamp(60px,8vh,100px);z-index:3;
+  display:flex;flex-direction:column;gap:20px;
+  border-left:1px solid rgba(196,151,58,.28);padding-left:20px;
+}
+.hero-meta-item span:first-child{
+  display:block;font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(196,151,58,.55);margin-bottom:4px;
+}
+.hero-meta-item span:last-child{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:rgba(240,235,225,.75);
+}
+.hero-scroll{
+  position:absolute;bottom:clamp(60px,8vh,100px);left:50%;
+  transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero-scroll span{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(196,151,58,.5);
+}
+.scroll-line{width:1px;height:48px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.scroll-line::after{
+  content:'';position:absolute;top:0;left:0;width:100%;height:40%;
+  background:var(--gold);animation:scrollDrop 2s ease-in-out infinite;
+}
+@keyframes scrollDrop{0%{transform:translateY(-100%)}100%{transform:translateY(300%)}}
+@media(max-width:768px){.hero-meta,.hero-scroll{display:none}}
+
+/* ══════════════════════════════════════
+   STATS
+══════════════════════════════════════ */
+.stats{
+  background:var(--stat-bg);
+  border-top:1px solid rgba(196,151,58,.14);
+  border-bottom:1px solid rgba(196,151,58,.14);
+  padding:0 clamp(20px,5vw,80px);
+  transition:var(--transition-theme);
+}
+.stats-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-left:1px solid var(--border-subtle);
+}
+.stat{
+  padding:52px 40px;
+  border-right:1px solid var(--border-subtle);
+  position:relative;overflow:hidden;
+  transition:var(--transition-theme);
+}
+.stat::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .55s ease;
+}
+.stat:hover::before{transform:scaleX(1)}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,5vw,72px);font-weight:300;
+  color:var(--gold);line-height:1;margin-bottom:12px;display:block;
+}
+.stat-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);
+}
+@media(max-width:768px){
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat{padding:36px 24px}
+}
+
+/* ══════════════════════════════════════
+   SECTION GENERIC
+══════════════════════════════════════ */
+.section-tag{
+  display:flex;align-items:center;gap:12px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.section-tag::before{content:'';width:26px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,4vw,56px);font-weight:300;
+  color:var(--text-primary);line-height:1.1;letter-spacing:-.01em;
+  transition:color .3s;
+}
+.section-title em{font-style:italic;color:var(--gold-light)}
+
+/* ══════════════════════════════════════
+   PHILOSOPHY
+══════════════════════════════════════ */
+.philosophy-wrap{
+  background:var(--bg-page);
+  transition:var(--transition-theme);
+}
+.philosophy-grid{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.philosophy-text{
+  padding:clamp(80px,10vh,140px) 60px clamp(80px,10vh,140px) clamp(20px,5vw,80px);
+}
+.philosophy-body{
+  font-size:16px;font-weight:300;line-height:1.85;
+  color:var(--text-secondary);margin-bottom:40px;margin-top:32px;
+  transition:color .3s;
+}
+.phi-points{list-style:none;margin-bottom:48px}
+.phi-point{
+  display:flex;align-items:flex-start;gap:20px;
+  padding:20px 0;border-bottom:1px solid var(--border-subtle);
+  transition:border-color .3s;
+}
+.phi-point:first-child{border-top:1px solid var(--border-subtle)}
+.phi-idx{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--gold-dim);margin-top:3px;flex-shrink:0;
+}
+.phi-text{font-size:15px;font-weight:500;color:var(--text-primary);transition:color .3s}
+.link-arrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  padding-bottom:2px;border-bottom:1px solid rgba(196,151,58,.35);
+  transition:color .25s,border-color .25s,gap .25s;
+}
+.link-arrow:hover{color:var(--gold-light);border-color:var(--gold-light);gap:20px}
+.link-arrow svg{width:16px;height:16px;flex-shrink:0}
+.philosophy-images{
+  position:relative;min-height:640px;overflow:hidden;
+  background:var(--bg-surface);
+  transition:var(--transition-theme);
+}
+.phi-img-main{position:absolute;top:0;right:0;width:78%;height:72%;overflow:hidden}
+.phi-img-accent{position:absolute;bottom:0;left:0;width:54%;height:48%;overflow:hidden}
+.phi-img-accent::after{
+  content:'';position:absolute;inset:0;
+  background:var(--bg-surface);opacity:.25;z-index:1;
+  transition:var(--transition-theme);
+}
+.phi-badge{
+  position:absolute;bottom:0;right:0;width:175px;height:175px;
+  background:var(--gold);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:20px;z-index:2;
+}
+.phi-badge-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:54px;font-weight:300;line-height:1;color:#fff;
+}
+.phi-badge-text{
+  font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.75);margin-top:6px;
+}
+@media(max-width:768px){
+  .philosophy-grid{grid-template-columns:1fr}
+  .philosophy-images{display:none}
+}
+
+/* ══════════════════════════════════════
+   PROJECTS
+══════════════════════════════════════ */
+.projects-wrap{
+  background:var(--bg-surface);
+  transition:var(--transition-theme);
+}
+.projects-inner{
+  max-width:1280px;margin:0 auto;
+  padding:clamp(80px,10vh,140px) clamp(20px,5vw,80px);
+}
+.projects-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:64px;gap:40px;
+}
+.projects-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,3.5vw,48px);font-weight:300;
+  color:var(--text-primary);line-height:1.1;margin-top:16px;
+  transition:color .3s;
+}
+.btn-outline{
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;color:var(--text-secondary);
+  padding:13px 30px;border:1px solid var(--border-mid);
+  transition:border-color .25s,color .25s;white-space:nowrap;flex-shrink:0;
+}
+.btn-outline:hover{border-color:var(--text-primary);color:var(--text-primary)}
+.projects-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
+  background:var(--border-subtle);
+}
+.project-card{
+  background:var(--card-bg);
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  transition:background .3s;
+}
+.project-img{height:340px;overflow:hidden;position:relative}
+.project-img img{transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.project-card:hover .project-img img{transform:scale(1.06)}
+.project-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.65));
+  opacity:0;transition:opacity .4s;z-index:1;
+}
+.project-card:hover .project-img-overlay{opacity:1}
+.project-type{
+  position:absolute;top:18px;left:18px;z-index:2;
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);background:rgba(8,8,7,.72);
+  padding:5px 10px;border:1px solid rgba(196,151,58,.25);
+}
+.project-info{padding:26px 26px 30px}
+.project-year{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--text-muted);letter-spacing:.1em;margin-bottom:10px;
+}
+.project-name{
+  font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;
+  color:var(--text-primary);line-height:1.2;margin-bottom:20px;
+  transition:color .3s;
+}
+.project-meta{
+  display:flex;gap:28px;border-top:1px solid var(--border-subtle);padding-top:18px;
+}
+.project-meta-item span:first-child{
+  display:block;font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;
+}
+.project-meta-item span:last-child{
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--text-secondary);
+}
+.project-arrow{
+  position:absolute;bottom:30px;right:26px;
+  width:36px;height:36px;border:1px solid var(--border-mid);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-faint);
+  transition:background .25s,border-color .25s,color .25s,transform .25s;
+}
+.project-card:hover .project-arrow{
+  background:var(--gold);border-color:var(--gold);
+  color:#fff;transform:rotate(45deg);
+}
+@media(max-width:768px){.projects-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.projects-header{flex-direction:column;align-items:flex-start}}
+
+/* ══════════════════════════════════════
+   SERVICES
+══════════════════════════════════════ */
+.services-wrap{
+  background:var(--bg-page);
+  transition:var(--transition-theme);
+}
+.services-inner{
+  max-width:1280px;margin:0 auto;
+  padding:clamp(80px,10vh,140px) clamp(20px,5vw,80px);
+}
+.services-layout{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.services-sticky{position:sticky;top:100px}
+.services-body{
+  font-size:15px;font-weight:300;color:var(--text-muted);
+  line-height:1.8;margin-top:28px;transition:color .3s;
+}
+.service-row{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:start;
+  gap:24px;padding:34px 0;border-bottom:1px solid var(--border-subtle);
+  transition:padding-left .3s,border-color .3s;
+}
+.service-row:first-child{border-top:1px solid var(--border-subtle)}
+.service-row:hover{padding-left:10px}
+.service-num{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--gold-dim);letter-spacing:.1em;margin-top:4px;
+}
+.service-name{
+  font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;
+  color:var(--text-secondary);transition:color .25s;
+}
+.service-row:hover .service-name{color:var(--text-primary)}
+.service-desc{
+  font-size:13px;color:var(--text-muted);line-height:1.7;
+  margin-top:8px;max-height:0;overflow:hidden;
+  transition:max-height .4s ease,opacity .3s;opacity:0;
+}
+.service-row:hover .service-desc{max-height:100px;opacity:1}
+.service-icon{
+  width:38px;height:38px;border:1px solid var(--border-mid);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;transition:border-color .3s;
+}
+.service-icon svg{width:17px;height:17px;stroke:var(--gold)}
+@media(max-width:768px){
+  .services-layout{grid-template-columns:1fr}
+  .services-sticky{position:static}
+}
+
+/* ══════════════════════════════════════
+   CTA
+══════════════════════════════════════ */
+.cta-section{
+  background:var(--cta-bg);
+  border-top:1px solid rgba(196,151,58,.14);
+  border-bottom:1px solid rgba(196,151,58,.14);
+  position:relative;overflow:hidden;
+  transition:var(--transition-theme);
+}
+.cta-inner{
+  max-width:1280px;margin:0 auto;
+  padding:clamp(80px,12vh,160px) clamp(20px,5vw,80px);
+  text-align:center;position:relative;z-index:2;
+}
+.cta-label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+}
+.cta-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,7vw,96px);font-weight:300;
+  color:#F0EBE1;/* always light — dark bg in both modes for CTA */
+  line-height:.93;letter-spacing:-.02em;margin-bottom:40px;
+}
+.cta-headline em{font-style:italic;color:var(--gold-light)}
+.cta-sub{
+  font-size:16px;font-weight:300;
+  color:rgba(200,196,188,.65);
+  max-width:460px;margin:0 auto 56px;line-height:1.75;
+}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-bg-text{
+  position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(120px,18vw,230px);font-weight:300;
+  color:rgba(196,151,58,.04);white-space:nowrap;
+  pointer-events:none;letter-spacing:-.04em;z-index:1;
+}
+.cta-lines{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{
+  background:var(--footer-bg);
+  border-top:1px solid rgba(255,255,255,.04);
+  transition:var(--transition-theme);
+}
+.footer-inner{max-width:1280px;margin:0 auto;padding:80px clamp(20px,5vw,80px) 40px}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;
+  gap:56px;margin-bottom:60px;
+  border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:60px;
+}
+.footer-brand-name{
+  font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;
+  letter-spacing:.1em;color:#F0EBE1;margin-bottom:18px;
+}
+.footer-brand-name span{color:var(--gold)}
+.footer-tagline{font-size:14px;font-weight:300;color:rgba(200,196,188,.45);line-height:1.75;margin-bottom:28px;max-width:280px}
+.footer-socials{display:flex;gap:10px}
+.social-btn{
+  width:34px;height:34px;border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(200,196,188,.4);text-decoration:none;font-size:11px;font-weight:600;
+  transition:border-color .25s,color .25s;
+}
+.social-btn:hover{border-color:var(--gold);color:var(--gold)}
+.footer-heading{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:22px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:14px}
+.footer-links a{
+  font-size:13px;font-weight:300;color:rgba(200,196,188,.4);text-decoration:none;
+  transition:color .25s,padding-left .25s;display:block;
+}
+.footer-links a:hover{color:rgba(200,196,188,.85);padding-left:6px}
+.footer-address{font-size:13px;font-weight:300;color:rgba(200,196,188,.45);line-height:2.1}
+.footer-address strong{color:rgba(200,196,188,.75);font-weight:500}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-copy{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(107,104,96,.5);
+}
+.footer-bot-links{display:flex;gap:28px}
+.footer-bot-links a{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(107,104,96,.45);text-decoration:none;
+  transition:color .25s;
+}
+.footer-bot-links a:hover{color:rgba(180,176,168,.7)}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ══════════════════════════════════════
+   FAB
+══════════════════════════════════════ */
+.fab{position:fixed;right:26px;bottom:26px;z-index:90;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab-btn{
+  width:46px;height:46px;border:1px solid rgba(196,151,58,.28);
+  background:var(--nav-bg);backdrop-filter:blur(8px);
+  color:var(--gold);display:flex;align-items:center;justify-content:center;
+  transition:background .25s,border-color .25s,color .25s;
+}
+.fab-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.fab-btn svg{width:17px;height:17px}
+
+/* ══════════════════════════════════════
+   REVEAL
+══════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ══════════════════════════════════════
+   LIGHT MODE OVERRIDES (specific touches)
+══════════════════════════════════════ */
+[data-theme="light"] .project-type{
+  background:rgba(244,238,227,.85);
+  color:var(--gold);border-color:rgba(168,120,40,.3);
+}
+[data-theme="light"] .phi-badge{background:var(--gold)}
+[data-theme="light"] nav.scrolled{border-bottom-color:rgba(168,120,40,.2)}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">ART<span>CON</span></a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Portfolio</a></li>
+  </ul>
+  <div class="nav-right">
+    <!-- THEME TOGGLE -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle day/night mode" title="Day / Night">
+      <div class="toggle-track">
+        <span class="toggle-icon icon-sun">☀</span>
+        <span class="toggle-icon icon-moon">☾</span>
+      </div>
+      <div class="toggle-thumb"></div>
+    </button>
+    <button class="nav-cta">Request a Proposal</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHpO5Yv_zKQjoPImjvuPXgn1WNR7CK_UPogQKbpcu-bF1nQ5VGag1rOdhv2qwJ7DjJY7hfhiQknyCROrxy3HKR5sQhH_SY2yBUd3-v1z6pjICg0IrjCATVToAjNrutg0m42k8saN_Drr2KLXhrLWFBsxiscrU5aaWfbx_1HtObMMo5HFt1NosHs3ooL7SMnu4Kw7kkWWY3DLAR2MvIWU72fByY2EShDVJpo4pYQDMNGNtlWwIAVzmGtnB133mjrYqICFJS1pdvGhc" alt="Architecture"/>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 2012 — Patna, Bihar</div>
+    <h1 class="hero-headline">High<br/>Standards.<br/><em>Dynamic</em><br/>Designs.</h1>
+    <p class="hero-subline">Elite architectural consulting and structural engineering for luxury developments and commercial landmarks across Bihar.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">View Our Projects</button>
+      <button class="btn-ghost">Learn Our Process</button>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span>Coordinates</span><span>25.6127° N, 85.1588° E</span></div>
+    <div class="hero-meta-item"><span>Status</span><span>DESIGN_ACTIVE_04</span></div>
+    <div class="hero-meta-item"><span>Projects</span><span>450+ Completed</span></div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat reveal"><span class="stat-num" id="stat-projects">0+</span><span class="stat-label">Projects Completed</span></div>
+    <div class="stat reveal reveal-delay-1"><span class="stat-num" id="stat-cities">0</span><span class="stat-label">Cities Covered</span></div>
+    <div class="stat reveal reveal-delay-2"><span class="stat-num" id="stat-years">0</span><span class="stat-label">Years of Excellence</span></div>
+    <div class="stat reveal reveal-delay-3"><span class="stat-num" id="stat-team">0</span><span class="stat-label">Elite Architects</span></div>
+  </div>
+</section>
+
+<!-- ═══ PHILOSOPHY ═══ -->
+<section class="philosophy-wrap" id="about">
+  <div class="philosophy-grid">
+    <div class="philosophy-text">
+      <div class="section-tag reveal">Our Philosophy</div>
+      <h2 class="section-title reveal reveal-delay-1">A dynamic approach<br/><em>to timeless</em> structures.</h2>
+      <p class="philosophy-body reveal reveal-delay-2">Artcon Design Consultants represents the new era of architectural mastery in Bihar. We bridge bold, futuristic aesthetics with the rigorous technical demands of modern structural engineering.</p>
+      <ul class="phi-points reveal reveal-delay-2">
+        <li class="phi-point"><span class="phi-idx">01</span><span class="phi-text">Innovative Blueprinting &amp; 3D Visualization</span></li>
+        <li class="phi-point"><span class="phi-idx">02</span><span class="phi-text">Sustainable Commercial Architecture</span></li>
+        <li class="phi-point"><span class="phi-idx">03</span><span class="phi-text">Seismic-Resilient Structural Engineering</span></li>
+      </ul>
+      <a href="#" class="link-arrow reveal reveal-delay-3">Explore Our Story
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="philosophy-images">
+      <div class="phi-img-main">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5nvIvfh4-A3GqLfVfhL7WA8IMmbjzpn_44cKfz5rH2U6f6NqDjo2A-ZpXTOC4p5CEBh9u13JBDw4nQ_7IeqgjiqIJngFjkyz9r0FpClx_KKSz8DMDpvo9IO1nsHrXAM32UkCHwCeKZ5CJyWsIYRMn2_CdfCaBtCPJ8BM_TJzqnb0kryLp0dyoFjXiv3SezYwVcD12KN5cRcszX2VAcYeZ5Y5bu3_5Hi_EoZBNot-h_o7BFalxX9OzdYJHgh_G6fMAmTclOQ1AQ4k" alt="Studio"/>
+      </div>
+      <div class="phi-img-accent">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOFmrNI1O36TvRc5dBX0xfDGFcVWuvXxoNd31cs7faWGkGAgqFOaW_sC3UCXlDzi7ITDSQC1Mt7dLhpORk1oNUbOQzkk9WaWRvFaq9VO3pCccmv9eAtDGVwIBlIxupstjacOkOMgr-PyxJa3xG8p5tAmdRNmTGq5NCRXi1ZnKRwHjVkt7CiEJh2EocaHlcMynoLM1RAlym2l9JaqUXH90vrCxWz6i2N90VwTn50MP4Kk1DDZy6kTb12MkpWC62t8tMxCSj10MxQ3o" alt="Materials"/>
+      </div>
+      <div class="phi-badge">
+        <span class="phi-badge-num">12</span>
+        <span class="phi-badge-text">Years of<br/>Excellence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section class="projects-wrap" id="projects">
+  <div class="projects-inner">
+    <div class="projects-header">
+      <div>
+        <div class="section-tag reveal">Selected Works</div>
+        <h2 class="projects-title reveal reveal-delay-1">Engineering excellence across commercial &amp; luxury residential domains.</h2>
+      </div>
+      <button class="btn-outline reveal reveal-delay-2">Full Portfolio</button>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-img">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuADI0GVXMbqenvwRSDZv6f2jp-QifIxTsPWQBpq0g751QBHQyVJOo_0RfKRkVoaTBjrXd-9viBNkR7VHIYYzr73LDwsFst9CrhAPNqwFcCgyqygmFr4ET-9EsoDEM3VXFmx7WU0eKMYTMc-NdRswK_LQ8upAncGRO7jsFl62Iu_Sq51ILOB52gQnoUdcNUt0BYDEUcqZukmxR8TyGhzFE6nzgizDRTHm4KIoDIhp9JGX_YCTeLUoeFY6NAPaHMJ3XHFsMr4NlOFSuA" alt="Skyline"/>
+          <div class="project-img-overlay"></div>
+          <div class="project-type">Commercial</div>
+        </div>
+        <div class="project-info">
+          <div class="project-year">2023</div>
+          <div class="project-name">Skyline Business Hub</div>
+          <div class="project-meta">
+            <div class="project-meta-item"><span>Scale</span><span>120,000 sq ft</span></div>
+            <div class="project-meta-item"><span>Location</span><span>Patna</span></div>
+          </div>
+        </div>
+        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-img">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0klvTgo1N0hkU8X_sk2q0pFhicTJk5xULdmQIzLfUOLU4yOGgs-PgOUd9EenfMdBVDfYJfqzU_S11gCtfJzJTTXP1LLOVgcd5bFpmxU3G4JB7f8Gv1vS7hSIvGStbxCVEMoSG71Pbsc8yz2jjrKfBcT6n0X2JTdvXPSrm-9E1prs-1QlSD9J3d282ZoDXyplQsJBvziquBzrd8hOnM1iACtfMjPwFGj_tUFn08b31ZHM8NY0TLpaoS8De2xS7ytzlRd4ixBphHe4" alt="Villa"/>
+          <div class="project-img-overlay"></div>
+          <div class="project-type">Residential</div>
+        </div>
+        <div class="project-info">
+          <div class="project-year">2022</div>
+          <div class="project-name">The Zenith Villa</div>
+          <div class="project-meta">
+            <div class="project-meta-item"><span>Scale</span><span>8,500 sq ft</span></div>
+            <div class="project-meta-item"><span>Location</span><span>Muzaffarpur</span></div>
+          </div>
+        </div>
+        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-img">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvCgPflm5e3f2WGhwJQBFwGO43TL2L-MQNcTHQf1m1-IvprUGyziXKM1WP2YI8SjNUxMlSk0Y8DMO8Y-GV2z7mf097ytiKgk9v9Q0-ef2I3UmXhwpJyg2Gvz8oDkeb4c-2uD6EOAvbpa8_MLtJeB-vZO9kl6f0ZR1AykY_wcMYHyl1kLKtrf4aE5_VADj4x7xbd2FnmLI_UOUHChBKoFtBY2tGTeAkna9UVrqcG0LALTy2z8YRR6MIJalL4fBl9KpkVnqNayilbxU" alt="Interior"/>
+          <div class="project-img-overlay"></div>
+          <div class="project-type">Interiors</div>
+        </div>
+        <div class="project-info">
+          <div class="project-year">2023</div>
+          <div class="project-name">Capital Plaza Interior</div>
+          <div class="project-meta">
+            <div class="project-meta-item"><span>Scale</span><span>45,000 sq ft</span></div>
+            <div class="project-meta-item"><span>Location</span><span>Bhagalpur</span></div>
+          </div>
+        </div>
+        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services-wrap" id="services">
+  <div class="services-inner">
+    <div class="services-layout">
+      <div class="services-sticky">
+        <div class="section-tag reveal">What We Do</div>
+        <h2 class="section-title reveal reveal-delay-1">Full-spectrum architectural <em>services.</em></h2>
+        <p class="services-body reveal reveal-delay-2">From initial concept sketches to structural sign-off, every phase handled with relentless attention to craft.</p>
+        <div style="margin-top:44px" class="reveal reveal-delay-3"><button class="btn-primary">Book a Consultation</button></div>
+      </div>
+      <div>
+        <div class="service-row reveal">
+          <span class="service-num">01</span>
+          <div><div class="service-name">Architectural Design</div><div class="service-desc">Concept-to-blueprint architectural design for commercial, residential and institutional projects.</div></div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 20h20M4 20V8l8-6 8 6v12"/><path d="M9 20v-5h6v5"/></svg></div>
+        </div>
+        <div class="service-row reveal reveal-delay-1">
+          <span class="service-num">02</span>
+          <div><div class="service-name">Structural Engineering</div><div class="service-desc">Seismic-resilient structural calculations and load analysis for buildings up to 40 floors.</div></div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg></div>
+        </div>
+        <div class="service-row reveal reveal-delay-2">
+          <span class="service-num">03</span>
+          <div><div class="service-name">3D Visualization</div><div class="service-desc">Photorealistic renders and immersive walkthroughs for client presentations and regulatory submissions.</div></div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        </div>
+        <div class="service-row reveal reveal-delay-3">
+          <span class="service-num">04</span>
+          <div><div class="service-name">Interior Architecture</div><div class="service-desc">Luxury interior design services that harmonise spatial flow, material selection and ambient lighting.</div></div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        </div>
+        <div class="service-row reveal reveal-delay-4">
+          <span class="service-num">05</span>
+          <div><div class="service-name">Project Management</div><div class="service-desc">End-to-end oversight ensuring on-time, on-budget delivery with zero compromise on quality.</div></div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-label reveal">Ready to Build</div>
+    <h2 class="cta-headline reveal reveal-delay-1">Build your<br/><em>legacy</em> with us.</h2>
+    <p class="cta-sub reveal reveal-delay-2">Consult with our senior structural engineers and lead architects to bring your vision to life.</p>
+    <div class="cta-btns reveal reveal-delay-3">
+      <button class="btn-primary">Book a Consultation</button>
+      <button class="btn-ghost">Download Brochure</button>
+    </div>
+  </div>
+  <div class="cta-bg-text">ARTCON</div>
+  <svg class="cta-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <line x1="0" y1="25" x2="100" y2="25" stroke="rgba(196,151,58,0.07)" stroke-width=".2"/>
+    <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(196,151,58,0.07)" stroke-width=".2"/>
+    <line x1="0" y1="75" x2="100" y2="75" stroke="rgba(196,151,58,0.07)" stroke-width=".2"/>
+    <line x1="25" y1="0" x2="25" y2="100" stroke="rgba(196,151,58,0.07)" stroke-width=".2"/>
+    <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(196,151,58,0.07)" stroke-width=".2"/>
+    <line x1="75" y1="0" x2="75" y2="100" stroke="rgba(196,151,58,0.07)" stroke-width=".2"/>
+  </svg>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">ART<span>CON</span></div>
+        <p class="footer-tagline">Architectural design and structural consultancy firm based in Bihar, dedicated to urban modernization and technical integrity.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">www</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Office</div>
+        <div class="footer-address">
+          <strong>ARTCON Design Consultants</strong><br/>
+          104 Laxmi Palace, Boring Road<br/>
+          Patna, Bihar — 800001<br/><br/>
+          <strong>contact@artcon.design</strong><br/>
+          +91 612 2234 567
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Artcon Design Consultants. All rights reserved.</p>
+      <div class="footer-bot-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ FAB ═══ -->
+<div class="fab">
+  <button class="fab-btn" title="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <button class="fab-btn" title="Call Now">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.9 19.79 19.79 0 0 1 1.61 3.3 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 5.61 5.61l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </button>
+</div>
+
+<script>
+// ── Theme toggle
+const html = document.documentElement;
+const toggle = document.getElementById('themeToggle');
+const stored = localStorage.getItem('artcon-theme') || 'dark';
+html.setAttribute('data-theme', stored);
+
+toggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('artcon-theme', next);
+});
+
+// ── Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ── Reveal on scroll
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── Counter animation
+function animateCounter(id, target, suffix, duration) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let n = 0;
+  const step = Math.ceil(duration / target);
+  const t = setInterval(() => {
+    n++;
+    el.textContent = n + suffix;
+    if (n >= target) { clearInterval(t); el.textContent = target + suffix; }
+  }, step);
+}
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter('stat-projects', 450, '+', 2000);
+      animateCounter('stat-cities', 18, '', 1600);
+      animateCounter('stat-years', 12, '', 1400);
+      animateCounter('stat-team', 25, '', 1600);
+      statsObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const statsEl = document.querySelector('.stats');
+if (statsEl) statsObs.observe(statsEl);
+
+// ── Subtle parallax
+window.addEventListener('scroll', () => {
+  const bg = document.getElementById('heroBg');
+  if (bg) bg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+}, { passive: true });
+</script>
+</body>
+</html>
